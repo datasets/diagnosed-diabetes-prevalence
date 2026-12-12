@@ -1,34 +1,34 @@
 {
-  "name":"diagnosed-diabetes-prevalence-2004-2013",
-  "title":"Diagnosed Diabetes Prevalence 2004-2013",
-  "description":"This dataset contains number and percentage of diabetes patients in the US during 2013 grouped by ZIP code. The prevalence and incidence of diabetes have increased in the United States in recent decades, no studies have systematically examined long-term, national trends in the prevalence and incidence of diagnosed diabetes. The prevalence of diabetes increased substantially between 2000 and 2007, mainly because there are more patients with a new diagnosis each year than those who die. The increase observed by 2007 almost reached the World Health Organization prediction for 2030.",
-  "documentation":"Better local estimates of diabetes and obesity prevalence might influence public health efforts in various ways. First, awareness of the size and scope of the problems is important for local policymakers to identify the necessary community and clinical services to prevent and control the conditions. For example, lifestyle programs for diabetes prevention and community support groups for diabetes self-management have been shown effective when they are linked to a referring clinical center. Second, population-targeted interventions (e.g., changes in health-care access, preventive care, food taxation, or food labeling) might affect specific areas, populations segments, or high-risk populations in ways that are not detectable via broad, population-based surveys. More sensitive local area surveillance can provide a better means of tracking such effects.(from MMWR Estimated County-Level Prevalence of Diabetes and Obesity --- United States, 2007)",
-  "date_created":"2012-01-31",
-  "last_updated":"2016-01-26",
-  "version":"2016-01-26",
-  "update_frequency":"Annual",
-  "temporal_coverage":"2004 to 2013",
-  "spatial_coverage":"United States",
-  "license":"John Snow Labs Standard License",
-  "sources":[
+  "name": "diagnosed-diabetes-prevalence-2004-2013",
+  "title": "Diagnosed Diabetes by US County, 2004 to 2013",
+  "description": "The number of US adults with diagnosed diabetes rose by almost half in a decade, from 15.5 million in 2004 to almost 23 million in 2013. Yearly CDC estimates for every US county and Puerto Rico municipio: number of adults with diagnosed diabetes, the share of adults, and age-adjusted rates.",
+  "documentation": "Better local estimates of diabetes and obesity prevalence might influence public health efforts in various ways. First, awareness of the size and scope of the problems is important for local policymakers to identify the necessary community and clinical services to prevent and control the conditions. For example, lifestyle programs for diabetes prevention and community support groups for diabetes self-management have been shown effective when they are linked to a referring clinical center. Second, population-targeted interventions (e.g., changes in health-care access, preventive care, food taxation, or food labeling) might affect specific areas, populations segments, or high-risk populations in ways that are not detectable via broad, population-based surveys. More sensitive local area surveillance can provide a better means of tracking such effects.(from MMWR Estimated County-Level Prevalence of Diabetes and Obesity --- United States, 2007)",
+  "date_created": "2012-01-31",
+  "last_updated": "2016-01-26",
+  "version": "2016-01-26",
+  "update_frequency": "Annual",
+  "temporal_coverage": "2004 to 2013",
+  "spatial_coverage": "United States",
+  "license": "John Snow Labs Standard License",
+  "sources": [
     {
-      "title":"John Snow Labs"
+      "title": "John Snow Labs"
     },
     {
-      "title":"Centers for Disease Control and Prevention"
+      "title": "Centers for Disease Control and Prevention"
     }
   ],
-  "contributors":[
+  "contributors": [
     {
-      "title":"John Snow Labs",
-      "email":"support@JohnSnowLabs.com",
-      "uri":"http://www.JohnSnowLabs.com",
-      "role":"author"
+      "title": "John Snow Labs",
+      "email": "support@JohnSnowLabs.com",
+      "uri": "http://www.JohnSnowLabs.com",
+      "role": "author"
     }
   ],
-  "source_license_requirements":"N/A",
-  "citation":"N/A",
-  "keywords":[
+  "source_license_requirements": "N/A",
+  "citation": "N/A",
+  "keywords": [
     "Diabetes",
     "ZIP Code",
     "Number of Diabetes Patients",
@@ -38,94 +38,170 @@
     "Diabetes Prevalence",
     "Estimates of Diabetes"
   ],
-  "other_titles":[
+  "other_titles": [
     "Diagnosed Diabetes Prevalence",
     "State Wise Diagnosed Diabetic Patients",
     "Total Percentage of Diabetic Patients"
   ],
-  "resources":[
+  "resources": [
     {
-      "path":"data.csv",
-      "name":"diagnosed-diabetes-prevalence-2004-2013-csv",
-      "format":"csv",
-      "mediatype":"text/csv",
-      "schema":{
-        "fields":[
+      "path": "data.csv",
+      "name": "diagnosed-diabetes-prevalence-2004-2013-csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
           {
-            "name":"State",
-            "description":"Name of a State.",
-            "type":"string"
+            "name": "State",
+            "description": "Name of a State.",
+            "type": "string"
           },
           {
-            "name":"FIPS_Code",
-            "description":"The FIPS county code is a five-digit Federal Information Processing Standard (FIPS) code (FIPS 6-4) which uniquely identifies counties and county equivalents in the United States, certain U.S. possessions, and certain freely associated states.",
-            "type":"integer",
-            "constraints":{
-              "level":"Nominal"
+            "name": "FIPS_Code",
+            "description": "The FIPS county code is a five-digit Federal Information Processing Standard (FIPS) code (FIPS 6-4) which uniquely identifies counties and county equivalents in the United States, certain U.S. possessions, and certain freely associated states.",
+            "type": "integer",
+            "constraints": {
+              "level": "Nominal"
             }
           },
           {
-            "name":"County",
-            "description":"A county is a geographical region of a country used for administrative or other purposes.",
-            "type":"string"
+            "name": "County",
+            "description": "A county is a geographical region of a country used for administrative or other purposes.",
+            "type": "string"
           },
           {
-            "name":"Year",
-            "description":"Year of record.",
-            "type":"date",
-            "format":"any"
+            "name": "Year",
+            "description": "Year of record.",
+            "type": "date",
+            "format": "any"
           },
           {
-            "name":"Number",
-            "description":"Total Number of Diabetic patients.",
-            "type":"number"
+            "name": "Number",
+            "description": "Total Number of Diabetic patients.",
+            "type": "number"
           },
           {
-            "name":"Percent",
-            "description":"Total percentage of Diabetic patients in %.",
-            "type":"number",
-            "constraints":{
-              "level":"Ratio"
+            "name": "Percent",
+            "description": "Total percentage of Diabetic patients in %.",
+            "type": "number",
+            "constraints": {
+              "level": "Ratio"
             }
           },
           {
-            "name":"Lower_Confidence_Limit",
-            "description":"Lower Confidence Limit",
-            "type":"number"
+            "name": "Lower_Confidence_Limit",
+            "description": "Lower Confidence Limit",
+            "type": "number"
           },
           {
-            "name":"Upper_Confidence_Limit",
-            "description":"Upper Confidence Limit",
-            "type":"number",
-            "constraints":{
-              "level":"Ratio"
+            "name": "Upper_Confidence_Limit",
+            "description": "Upper Confidence Limit",
+            "type": "number",
+            "constraints": {
+              "level": "Ratio"
             }
           },
           {
-            "name":"Age_Adjusted_Percent",
-            "description":"Age Adjusted Percent",
-            "type":"number",
-            "constraints":{
-              "level":"Ratio"
+            "name": "Age_Adjusted_Percent",
+            "description": "Age Adjusted Percent",
+            "type": "number",
+            "constraints": {
+              "level": "Ratio"
             }
           },
           {
-            "name":"Age_Adjusted_Lower_Confidence_Limit",
-            "description":"Age Adjusted Lower Confidence Limit",
-            "type":"number",
-            "constraints":{
-              "level":"Ratio"
+            "name": "Age_Adjusted_Lower_Confidence_Limit",
+            "description": "Age Adjusted Lower Confidence Limit",
+            "type": "number",
+            "constraints": {
+              "level": "Ratio"
             }
           },
           {
-            "name":"Age_Adjusted_Upper_Confidence_Limit",
-            "description":"Age Adjusted Upper Confidence Limit",
-            "type":"number",
-            "constraints":{
-              "level":"Ratio"
+            "name": "Age_Adjusted_Upper_Confidence_Limit",
+            "description": "Age Adjusted Upper Confidence Limit",
+            "type": "number",
+            "constraints": {
+              "level": "Ratio"
             }
           }
         ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "adults-with-diabetes-by-year",
+      "title": "US adults with diagnosed diabetes rose by almost half in a decade",
+      "description": "Adults with diagnosed diabetes, summed over the county estimates for the 50 states and DC (Puerto Rico excluded).",
+      "resources": [
+        "diagnosed-diabetes-prevalence-2004-2013-csv"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.State !== 'Puerto Rico'"
+          },
+          {
+            "calculate": "toNumber(datum.Number)",
+            "as": "n"
+          },
+          {
+            "filter": "isFinite(datum.n)"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "Year"
+            ]
+          },
+          {
+            "calculate": "datum.total/1e6",
+            "as": "total_m"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "total_m",
+            "type": "quantitative",
+            "axis": {
+              "title": "Adults with diagnosed diabetes (millions)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Year",
+              "type": "ordinal"
+            },
+            {
+              "field": "total_m",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Adults with diagnosed diabetes (millions)"
+            }
+          ]
+        }
       }
     }
   ]
