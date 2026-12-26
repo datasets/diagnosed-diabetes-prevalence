@@ -1,9 +1,24 @@
 <a className="gh-badge" href="https://datahub.io/core/diagnosed-diabetes-prevalence"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-The number of US adults with diagnosed diabetes rose by almost half in a decade, from 15.5 million in 2004 to almost 23 million in 2013. Yearly CDC estimates for about 3,100 US counties and 56 Puerto Rico municipios (not quite all): number of adults with diagnosed diabetes, the share of adults, and age-adjusted rates.
+About one US adult in eight, 31 million people, had diagnosed diabetes in 2023, up from one in ten, almost 23 million, in 2013. This dataset has the CDC's estimates for almost every US county: the share of adults in 2023, and the share and number for each year from 2004 to 2013.
 
-Better local estimates of diabetes and obesity prevalence might influence public health efforts in various ways. First, awareness of the size and scope of the problems is important for local policymakers to identify the necessary community and clinical services to prevent and control the conditions. For example, lifestyle programs for diabetes prevention and community support groups for diabetes self-management have been shown effective when they are linked to a referring clinical center. Second, population-targeted interventions (e.g., changes in health-care access, preventive care, food taxation, or food labeling) might affect specific areas, populations segments, or high-risk populations in ways that are not detectable via broad, population-based surveys. More sensitive local area surveillance can provide a better means of tracking such effects.(from MMWR Estimated County-Level Prevalence of Diabetes and Obesity --- United States, 2007)
+The highest shares are in the South and Appalachia. In 2023 it was 27% of adults in Greene County, Alabama, and 5% in Madison County, Idaho, a college town with a very young population.
+
+## Data
+
+- `data/diabetes-by-county-2023.csv`: one row per county for 2023, with the share of adults, the CDC's 95% range, the age-adjusted share and the number of adults.
+- `data.csv`: one row per county and year, 2004 to 2013, for about 3,100 counties and 56 Puerto Rico municipios (not quite all).
+
+## Before you use it
+
+- **Diagnosed diabetes only.** People who have it and have not been told are not counted.
+- **Modelled estimates.** The CDC works out county figures from a national telephone survey and census data. The ranges are wide for small counties, and the CDC warns against using them to judge local programmes.
+- **The two files come from different CDC projects and models.** The national rise is clear, but do not read a small change in one county as real.
+- **Use the age-adjusted share to compare places.** Counties with older people have more diabetes.
+- **No 2023 figures for Kentucky and Pennsylvania,** nor for two Texas counties with almost no residents. Puerto Rico is only in the older file. The 31 million is the CDC's national share, 12.0%, times 262 million adults, so it covers the whole country.
 
 ## Source and licence
 
-The estimates are from the [Centers for Disease Control and Prevention](https://www.cdc.gov/diabetes/php/data-research/index.html) (CDC), whose work is in the US public domain. John Snow Labs prepared this file in 2016 and labelled its version "John Snow Labs Standard License". Figures for 2013 match the CDC percentages published in the 2017 County Health Rankings for all 3,051 counties compared. The CDC has since moved its county tables, and this dataset stops at 2013.
+The 2023 estimates are from the CDC's [PLACES county data](https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb), 2025 release, in the public domain, read on 26 December 2026. `python3 scripts/fetch_2023.py` rebuilds the file.
+
+The 2004 to 2013 estimates are from the [Centers for Disease Control and Prevention](https://www.cdc.gov/diabetes/php/data-research/index.html) (CDC), whose work is in the US public domain. John Snow Labs prepared this file in 2016 and labelled its version "John Snow Labs Standard License". Figures for 2013 match the CDC percentages published in the 2017 County Health Rankings for all 3,051 counties compared. The CDC has since moved its county tables, and this older series stops at 2013.

@@ -1,7 +1,7 @@
 {
   "name": "diagnosed-diabetes-prevalence-2004-2013",
   "title": "Diagnosed Diabetes by US County, 2004 to 2013",
-  "description": "The number of US adults with diagnosed diabetes rose by almost half in a decade, from 15.5 million in 2004 to almost 23 million in 2013. Yearly CDC estimates for about 3,100 US counties and 56 Puerto Rico municipios (not quite all): number of adults with diagnosed diabetes, the share of adults, and age-adjusted rates.",
+  "description": "About one US adult in eight, 31 million people, had diagnosed diabetes in 2023, up from one in ten in 2013. CDC estimates for almost every US county: the share of adults in 2023, and the share and number for each year from 2004 to 2013.",
   "documentation": "Better local estimates of diabetes and obesity prevalence might influence public health efforts in various ways. First, awareness of the size and scope of the problems is important for local policymakers to identify the necessary community and clinical services to prevent and control the conditions. For example, lifestyle programs for diabetes prevention and community support groups for diabetes self-management have been shown effective when they are linked to a referring clinical center. Second, population-targeted interventions (e.g., changes in health-care access, preventive care, food taxation, or food labeling) might affect specific areas, populations segments, or high-risk populations in ways that are not detectable via broad, population-based surveys. More sensitive local area surveillance can provide a better means of tracking such effects.(from MMWR Estimated County-Level Prevalence of Diabetes and Obesity --- United States, 2007)",
   "date_created": "2012-01-31",
   "last_updated": "2016-01-26",
@@ -10,6 +10,10 @@
   "temporal_coverage": "2004 to 2013",
   "spatial_coverage": "United States",
   "sources": [
+    {
+      "title": "CDC PLACES, county data, 2025 release (2023 estimates)",
+      "path": "https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-County-Data-20/swc5-untb"
+    },
     {
       "title": "Centers for Disease Control and Prevention, county estimates of diagnosed diabetes",
       "path": "https://www.cdc.gov/diabetes/php/data-research/index.html"
@@ -45,6 +49,76 @@
     "Total Percentage of Diabetic Patients"
   ],
   "resources": [
+    {
+      "name": "diabetes-by-county-2023",
+      "path": "data/diabetes-by-county-2023.csv",
+      "title": "Diagnosed diabetes by county, 2023",
+      "description": "One row per county, 48 states and DC. The CDC has no 2023 estimates for Kentucky and Pennsylvania.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "fips",
+            "type": "string",
+            "description": "Five-digit county code (Census Bureau)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Survey year the estimate is for."
+          },
+          {
+            "name": "percent",
+            "type": "number",
+            "description": "Share of adults (18 and over) who have been told by a doctor that they have diabetes, in percent."
+          },
+          {
+            "name": "percent_low",
+            "type": "number",
+            "description": "Lower end of the CDC's 95% range for percent."
+          },
+          {
+            "name": "percent_high",
+            "type": "number",
+            "description": "Upper end of the CDC's 95% range for percent."
+          },
+          {
+            "name": "age_adjusted_percent",
+            "type": "number",
+            "description": "The same share, adjusted so that counties with older and younger people can be compared."
+          },
+          {
+            "name": "age_adjusted_low",
+            "type": "number",
+            "description": "Lower end of the 95% range, age-adjusted."
+          },
+          {
+            "name": "age_adjusted_high",
+            "type": "number",
+            "description": "Upper end of the 95% range, age-adjusted."
+          },
+          {
+            "name": "adults",
+            "type": "integer",
+            "description": "Adults living in the county, 2023."
+          }
+        ],
+        "primaryKey": [
+          "fips"
+        ]
+      }
+    },
     {
       "path": "data.csv",
       "name": "diagnosed-diabetes-prevalence-2004-2013-csv",
@@ -127,13 +201,153 @@
             }
           }
         ]
-      }
+      },
+      "title": "Diagnosed diabetes by county, every year from 2004 to 2013"
     }
   ],
   "views": [
     {
+      "name": "diabetes-by-state-2023",
+      "title": "In West Virginia and Mississippi about one adult in six has diagnosed diabetes",
+      "description": "Share of adults told by a doctor that they have diabetes, 2023: the ten states with the highest share and the five with the lowest. Our averages of the CDC's county estimates, weighted by the number of adults. Not adjusted for age. No figures for Kentucky and Pennsylvania.",
+      "resources": [
+        "diabetes-by-county-2023"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.percent)*toNumber(datum.adults)",
+            "as": "w"
+          },
+          {
+            "calculate": "toNumber(datum.adults)",
+            "as": "n"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "w",
+                "as": "ws"
+              },
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "ns"
+              }
+            ],
+            "groupby": [
+              "state"
+            ]
+          },
+          {
+            "calculate": "datum.ws/datum.ns",
+            "as": "pct"
+          },
+          {
+            "filter": "datum.state !== 'District of Columbia'"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "top"
+              }
+            ],
+            "sort": [
+              {
+                "field": "pct",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "bottom"
+              }
+            ],
+            "sort": [
+              {
+                "field": "pct",
+                "order": "ascending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.top <= 10 || datum.bottom <= 5"
+          }
+        ],
+        "layer": [
+          {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": {
+                  "field": "pct",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null
+                }
+              },
+              "x": {
+                "field": "pct",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Percent of adults with diagnosed diabetes",
+                  "grid": false
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.top <= 10",
+                  "value": "#111827"
+                },
+                "value": "#9CA3AF"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": {
+                  "field": "pct",
+                  "op": "max",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "pct",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "pct",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "adults-with-diabetes-by-year",
-      "title": "US adults with diagnosed diabetes rose by almost half in a decade",
+      "title": "US adults with diagnosed diabetes rose by almost half from 2004 to 2013",
       "description": "Adults with diagnosed diabetes, summed over the county estimates for the 50 states and DC (Puerto Rico excluded).",
       "resources": [
         "diagnosed-diabetes-prevalence-2004-2013-csv"
@@ -212,5 +426,9 @@
       "title": "US government work, public domain",
       "path": "https://www.usa.gov/government-copyright"
     }
-  ]
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-26"
+  }
 }
