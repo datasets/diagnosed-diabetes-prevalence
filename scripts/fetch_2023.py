@@ -23,7 +23,8 @@ def main():
     for r in records:
         if r["stateabbr"] == "US" or "data_value" not in r:  # the CDC publishes no figure for some states
             continue
-        row = rows.setdefault(r["locationid"], {"fips": r["locationid"], "state": r["statedesc"], "county": r["locationname"],
+        row = rows.setdefault(r["locationid"], {"fips": r["locationid"], "state": r["statedesc"], "county": r["locationname"].replace("Ã±", "ñ"),  # the CDC garbles Doña Ana
+                                               
                                                 "year": r["year"], "adults": r["totalpop18plus"]})
         prefix = {"CrdPrv": "percent", "AgeAdjPrv": "age_adjusted"}[r["datavaluetypeid"]]
         row["percent" if prefix == "percent" else "age_adjusted_percent"] = r["data_value"]
