@@ -6,4 +6,4 @@ Better local estimates of diabetes and obesity prevalence might influence public
 
 ## Source and licence
 
-The estimates are from the [Centers for Disease Control and Prevention](https://www.cdc.gov/diabetes/php/data-research/index.html) (CDC), whose work is in the US public domain. John Snow Labs prepared this file in 2016. Figures for 2013 match the CDC percentages published in the 2017 County Health Rankings for all 3,051 counties compared. The CDC has since moved its county tables, and this dataset stops at 2013.
+The estimates are from the [Centers for Disease Control and Prevention](https://www.cdc.gov/diabetes/php/data-research/index.html) (CDC), whose work is in the US public domain. John Snow Labs prepared this file in 2016 and labelled its version "John Snow Labs Standard License". Figures for 2013 match the CDC percentages published in the 2017 County Health Rankings for all 3,051 counties compared. The CDC has since moved its county tables, and this dataset stops at 2013.
