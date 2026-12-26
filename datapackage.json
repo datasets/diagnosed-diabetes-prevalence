@@ -9,13 +9,14 @@
   "update_frequency": "Annual",
   "temporal_coverage": "2004 to 2013",
   "spatial_coverage": "United States",
-  "license": "John Snow Labs Standard License",
   "sources": [
     {
-      "title": "John Snow Labs"
+      "title": "Centers for Disease Control and Prevention, county estimates of diagnosed diabetes",
+      "path": "https://www.cdc.gov/diabetes/php/data-research/index.html"
     },
     {
-      "title": "Centers for Disease Control and Prevention"
+      "title": "John Snow Labs, which prepared this file in 2016",
+      "path": "https://www.johnsnowlabs.com/"
     }
   ],
   "contributors": [
@@ -203,6 +204,13 @@
           ]
         }
       }
+    }
+  ],
+  "licenses": [
+    {
+      "name": "public-domain",
+      "title": "US government work, public domain",
+      "path": "https://www.usa.gov/government-copyright"
     }
   ]
 }
