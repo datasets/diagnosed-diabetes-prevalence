@@ -1,13 +1,13 @@
 {
   "name": "diagnosed-diabetes-prevalence-2004-2013",
-  "title": "Diagnosed Diabetes by US County, 2004 to 2013",
-  "description": "About one US adult in eight, 31 million people, had diagnosed diabetes in 2023, up from one in ten in 2013. CDC estimates for almost every US county: the share of adults in 2023, and the share and number for each year from 2004 to 2013.",
+  "title": "Diagnosed Diabetes by US County, 2004 to 2013 and 2023",
+  "description": "About one US adult in eight, 31 million people, had diagnosed diabetes in 2023, up from one in ten in 2013. CDC estimates for more than nine in ten US counties: the share of adults in 2023, and the share and number for each year from 2004 to 2013.",
   "documentation": "Better local estimates of diabetes and obesity prevalence might influence public health efforts in various ways. First, awareness of the size and scope of the problems is important for local policymakers to identify the necessary community and clinical services to prevent and control the conditions. For example, lifestyle programs for diabetes prevention and community support groups for diabetes self-management have been shown effective when they are linked to a referring clinical center. Second, population-targeted interventions (e.g., changes in health-care access, preventive care, food taxation, or food labeling) might affect specific areas, populations segments, or high-risk populations in ways that are not detectable via broad, population-based surveys. More sensitive local area surveillance can provide a better means of tracking such effects.(from MMWR Estimated County-Level Prevalence of Diabetes and Obesity --- United States, 2007)",
   "date_created": "2012-01-31",
   "last_updated": "2016-01-26",
   "version": "2016-01-26",
   "update_frequency": "Annual",
-  "temporal_coverage": "2004 to 2013",
+  "temporal_coverage": "2004 to 2013 and 2023",
   "spatial_coverage": "United States",
   "sources": [
     {
@@ -53,7 +53,7 @@
       "name": "diabetes-by-county-2023",
       "path": "data/diabetes-by-county-2023.csv",
       "title": "Diagnosed diabetes by county, 2023",
-      "description": "One row per county, 48 states and DC. The CDC has no 2023 estimates for Kentucky and Pennsylvania.",
+      "description": "One row per county, 48 states and DC. The CDC has no 2023 estimates for Kentucky and Pennsylvania. Connecticut is shown by its nine planning regions.",
       "format": "csv",
       "mediatype": "text/csv",
       "schema": {
@@ -348,7 +348,7 @@
     {
       "name": "adults-with-diabetes-by-year",
       "title": "US adults with diagnosed diabetes rose by almost half from 2004 to 2013",
-      "description": "Adults with diagnosed diabetes, summed over the county estimates for the 50 states and DC (Puerto Rico excluded).",
+      "description": "Adults aged 20 and over with diagnosed diabetes, summed over the 3,057 counties in the file. About 90 counties are missing, so the true totals are slightly higher. Puerto Rico is left out.",
       "resources": [
         "diagnosed-diabetes-prevalence-2004-2013-csv"
       ],
