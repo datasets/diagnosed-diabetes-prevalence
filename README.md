@@ -16,7 +16,7 @@ The highest shares are in the South and Appalachia. In 2023 it was 27% of adults
 - **The two files come from different CDC projects and models.** The older file counts adults aged 20 and over and pools three years of surveys; the 2023 file counts adults aged 18 and over. The national rise is clear, though part of it is an older population. Do not read a small change in one county as real.
 - **Use the age-adjusted share to compare places.** Counties with older people have more diabetes.
 - **No 2023 figures for Kentucky and Pennsylvania,** whose 2023 survey data the CDC could not use, nor for Loving County, Texas, which has 43 residents. Puerto Rico is only in the older file. The 31 million is the CDC's national share, 12.0%, times all 262 million US adults, so it assumes those two states are like the rest.
-- **Joining the two files.** County codes in the older file have lost their leading zero (1001, not 01001). Connecticut has eight counties in the older file and nine planning regions in 2023, which do not match, and a few Alaska areas have changed too.
+- **Joining the two files.** Both use five-digit county codes (01001 for Autauga County, Alabama). Connecticut has eight counties in the older file and nine planning regions in 2023, which do not match, and a few Alaska areas have changed too.
 - **One county name is damaged in the CDC's file.** In the 2023 file Doña Ana County, New Mexico (35013) appears as "DoÃ±a Ana", as the CDC's table gives it; it is kept as published. The older file spells it correctly.
 
 ## Source and licence
